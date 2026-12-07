@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Kumar Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a Java full stack developer, with a transit-map style diagram of the systems they build, an experience timeline, featured projects with an architecture diagram, a grouped skills list, education, certifications and contact details. It reads like a clean one-page developer resume site with a white ground, black type and a warm yellow highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, precise engineer's site, shown to recruiters and hiring managers
+   IDEA a system map: the request paths Tarun builds drawn as transit lines with stations
+   PICTURE full-width diagram: transaction line (UI to database) with a GenAI branch (agents, RAG, Gemini)
+   COLOUR white ground, ink #101418, warm yellow #ffd84a slab behind key figures, slate; night #101418
+   TYPE Manrope 800 for display, Manrope for text
+   LAYOUT name and figures across the top, map at full width beneath; phone: name, figures, vertical map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4f5a66,#a6b0bb);--rule:light-dark(#dfe3e8,#2a3139);--soft:light-dark(#f4f6f8,#171c22);--yel:#ffd84a;--yel-ink:#101418;--line2:light-dark(#d9a300,#ffd84a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{border-top:1px solid var(--rule)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:10px 10px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.role{font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--mute);margin-top:12px}
+.lede{font-size:17px;max-width:62ch;margin-top:20px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--bg);padding:16px 18px}
+.figs div.key{background:var(--yel);color:var(--yel-ink)}
+.figs strong{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--line2);outline-offset:2px}
+.fig{position:relative;min-height:360px;margin-top:36px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 14px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig svg text.cap{font-weight:800;font-size:13px;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:8px}
+.tl{position:relative;height:84px;margin:8px 0 36px;border-bottom:2px solid var(--ink)}
+.tl .bar{position:absolute;top:12px;height:44px;border-radius:6px;padding:0 12px;display:flex;align-items:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.tl .c{background:var(--ink);color:var(--bg)}
+.tl .m{background:var(--yel);color:var(--yel-ink)}
+.tl .s{background:var(--soft);color:var(--mute);border:1px dashed var(--rule)}
+.tl .yr{position:absolute;bottom:-26px;font-size:13px;color:var(--mute);transform:translateX(-50%)}
+.tl .yr::before{content:"";position:absolute;left:50%;top:-8px;height:6px;border-left:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px;padding:28px 0;border-top:1px solid var(--rule)}
+.job .when{font-weight:700;white-space:nowrap}
+.job .co{font-size:15px;color:var(--mute);margin-top:4px}
+.env{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.env span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--soft)}
+.flow b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:5px solid var(--line2);font-weight:800}
+.flow small{display:block;color:var(--mute);font-size:14px}
+dl.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:0}
+dl.skills div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+dl.skills dt{font-weight:700}
+dl.skills dd{margin:0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:var(--soft)}
+.card .k{display:inline-block;background:var(--yel);color:var(--yel-ink);font-weight:800;padding:2px 10px;border-radius:6px;margin-top:10px}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer .btn{background:var(--yel);color:var(--yel-ink);border-color:var(--yel)}
+footer .btn.ghost{background:transparent;color:var(--bg);border-color:var(--bg)}
+footer .addr{font-size:clamp(20px,3vw,30px);font-weight:700;overflow-wrap:anywhere;margin:8px 0 20px}
+footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
+#copied{margin-left:6px;font-size:14px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.1fr) 28px minmax(0,1.6fr);align-items:center;margin:28px 0 8px}
+.node{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.node b{display:block;font-size:16px}
+.node small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.node.gw{background:var(--yel);color:var(--yel-ink);border-color:var(--yel)}
+.node.gw small{color:var(--yel-ink)}
+.arr{height:4px;background:var(--ink);position:relative}
+.arr::after{content:"";position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:10px solid var(--ink);border-right:0}
+.svcs{display:grid;gap:10px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:10px 14px}
+.svc b{font-size:15px}
+.svc small{display:block;color:var(--mute);font-size:13px}
+.db{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.ship{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px;color:var(--mute);margin:14px 0 24px}
+.ship span{font-weight:700;color:var(--ink)}
+.repo{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;margin-top:14px;text-underline-offset:3px}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.pcards .card ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.pcards .card li{margin-bottom:6px}
+.pcards .sub{color:var(--mute);font-weight:600;font-size:15px;margin-top:4px}
+@media(max-width:760px){.arch{grid-template-columns:minmax(0,1fr)}.arr{width:4px;height:24px;margin:0 auto}.arr::after{right:-6px;top:auto;bottom:-4px;border:8px solid transparent;border-top:10px solid var(--ink);border-bottom:0}.pcards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.top,.two,.proj{grid-template-columns:minmax(0,1fr)}dl.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:520px}.job{grid-template-columns:minmax(0,1fr);gap:6px}dl.skills div{grid-template-columns:minmax(0,1fr);gap:2px}.tl .bar{font-size:13px;padding:0 8px}nav .links a{padding:10px 7px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Tarun Kumar</b><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://github.com/tarun0306">GitHub</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Tarun Kumar</h1>
+      <div class="role">Java Full Stack Developer · Generative AI</div>
+      <p class="lede">I build enterprise microservices in Java and Spring Boot, the Angular and React screens in front of them, and the LLM, RAG and multi-agent features now built into them, across insurance and banking.</p>
+      <div class="cta"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#projects">See projects</a><a class="btn ghost" href="https://github.com/tarun0306">GitHub</a></div>
+    </div>
+    <div class="figs">
+      <div class="key"><strong>~4 yrs</strong><span>professional experience</span></div>
+      <div><strong>4.0</strong><span>GPA, M.S. Information Systems</span></div>
+      <div><strong>Java 21</strong><span>Spring Boot microservices</span></div>
+      <div><strong>2</strong><span>domains: insurance, banking</span></div>
+    </div>
+  </div>
+  <div class="fig" id="map" role="img" aria-label="System map: a transaction line from Angular UI through Spring Boot APIs, ActiveMQ and Kafka messaging and payment services to PostgreSQL on AWS, with a GenAI branch from the API through LangGraph agents and vector retrieval to Google Gemini."></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>Transaction path: banking and insurance microservices</span><span><i style="background:var(--line2)"></i>GenAI path: RAG and multi-agent document assistant</span></div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <h2>Enterprise Java, with AI where it helps</h2>
+    <p>Around four years building and running production systems: real-time financial transaction processing at Cognizant, and life insurance policy, claims and servicing platforms at MetLife.</p>
+    <p>On the backend I work in Core Java 8 to 21, Spring Boot, Spring Security, Spring Data JPA and Hibernate, exposing REST and GraphQL services documented with Swagger/OpenAPI. On the front end, Angular 15+ with Material and RxJS, and React.</p>
+    <p>Recently I have been grounding LLMs in approved business content: RAG pipelines, LangGraph multi-agent workflows and Gemini, wired into Spring Boot services behind secure APIs, with guardrails and evaluation before release.</p>
+  </div>
+  <ul class="pts">
+    <li><b>Concurrency:</b> ExecutorService, CompletableFuture and concurrent collections, with idempotency checks to stop duplicate financial transactions.</li>
+    <li><b>Event-driven design:</b> Kafka, JMS and ActiveMQ producers, consumers and queues between payment, fraud and settlement services.</li>
+    <li><b>Data:</b> PostgreSQL, MySQL and Amazon RDS schema design, complex SQL, indexing, query optimisation, migration and full-text search.</li>
+    <li><b>Cloud and delivery:</b> AWS EC2, RDS, S3, CloudFront, IAM and CloudWatch; Docker, Jenkins, UrbanCode Deploy and Maven pipelines.</li>
+    <li><b>Performance:</b> JVM heap, garbage collection and thread analysis for high-throughput transaction systems.</li>
+    <li><b>Quality:</b> SOLID and design patterns (Strategy, Factory, Repository, Builder, DAO); JUnit 5, Mockito, SoapUI, Postman and Cyara.</li>
+    <li><b>Process:</b> full SDLC in Agile Scrum teams, with JIRA and Confluence.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="two" style="align-items:end">
+    <div>
+      <h3 style="font-size:26px">Micro Stack</h3>
+      <p class="sub" style="color:var(--mute);font-weight:600;margin-top:4px">Go microservices storefront with a GraphQL gateway over gRPC</p>
+    </div>
+    <p style="margin:0">An e-commerce backend split into account, product and order services. A single GraphQL API fronts them for a React storefront, with JWT sign-in and customer and operator roles.</p>
+  </div>
+  <div class="arch" aria-label="Micro Stack architecture">
+    <div class="node"><b>React storefront</b><small>Vite, TypeScript, served by Nginx</small></div>
+    <div class="arr" aria-hidden="true"></div>
+    <div class="node gw"><b>GraphQL gateway</b><small>gqlgen schema, JWT auth with customer and operator roles, pagination</small></div>
+    <div class="arr" aria-hidden="true"></div>
+    <div class="svcs">
+      <div class="svc"><div><b>Account service</b><small>gRPC, bcrypt passwords</small></div><span class="db">PostgreSQL</span></div>
+      <div class="svc"><div><b>Product service</b><small>gRPC, ranked full-text search</small></div><span class="db">PostgreSQL</span></div>
+      <div class="svc"><div><b>Order service</b><small>gRPC, calls account and product</small></div><span class="db">PostgreSQL</span></div>
+    </div>
+  </div>
+  <div class="ship"><span>Ships with</span> Docker Compose with health checks · GitHub Actions matrix build of all 5 images · GitHub Container Registry · production config for Amazon RDS over verified TLS</div>
+  <div class="two">
+    <ul class="pts">
+      <li>Defined each service contract in Protocol Buffers and generated gRPC clients and servers, keeping a database per service.</li>
+      <li>Built product search on PostgreSQL full-text search (tsvector with ts_rank ordering) rather than a separate search engine.</li>
+      <li>Order service composes account and product lookups over gRPC to price and store orders.</li>
+    </ul>
+    <div><div class="env"><span>Go</span><span>gRPC</span><span>Protocol Buffers</span><span>GraphQL (gqlgen)</span><span>JWT</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Vite</span><span>Docker</span><span>GitHub Actions</span><span>Amazon RDS</span></div>
+    <a class="repo" href="https://github.com/tarun0306/micro-stack">View micro-stack on GitHub →</a></div>
+  </div>
+
+  <div class="pcards">
+    <div class="card"><h3>Patient Management System</h3><div class="sub">Spring Boot microservices with Kafka and gRPC</div>
+      <ul><li>Patient service with REST CRUD, validation groups and global exception handling.</li><li>Calls a billing service over gRPC to open a billing account for each new patient.</li><li>Publishes Protobuf patient events to Kafka, consumed by an analytics service.</li><li>Spring Cloud Gateway in front, with a React and Vite dashboard for search, create, edit and delete.</li></ul>
+      <div class="env"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>gRPC</span><span>Spring Cloud Gateway</span><span>React</span><span>Docker</span></div>
+      <a class="repo" href="https://github.com/tarun0306/Patient-Managment-Service">View on GitHub →</a></div>
+    <div class="card"><h3>RRAI emergency intake portal</h3><div class="sub">Full stack incident reporting: Spring Boot API and Next.js</div>
+      <ul><li>REST API to submit, list, look up and update emergency incidents, issuing reference numbers.</li><li>Java 17, Spring Data JPA and PostgreSQL hosted on Supabase.</li><li>Next.js form with React Hook Form and Zod validation, consent capture and translated text via next-intl.</li><li>Fallback banner showing emergency phone numbers if submission fails.</li></ul>
+      <div class="env"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Zod</span></div>
+      <a class="repo" href="https://github.com/tarun0306/RRAI-ENGINE">Backend on GitHub →</a> &nbsp; <a class="repo" href="https://github.com/tarun0306/RRAI-frontend">Frontend on GitHub →</a></div>
+    <div class="card"><h3>Spring AI with Gemini</h3><div class="sub">LLM features built natively in Java</div>
+      <ul><li>Chat, multi-turn conversations keyed by conversation ID, and token streaming over server-sent events.</li><li>An AI code-review endpoint driven by a prompt template, with its own web page.</li><li>Multiple ChatClient beans configured side by side for model switching.</li></ul>
+      <div class="env"><span>Java 17</span><span>Spring Boot</span><span>Spring AI</span><span>Google Gemini</span><span>SSE</span></div>
+      <a class="repo" href="https://github.com/tarun0306/Spring_AI">View on GitHub →</a></div>
+    <div class="card" style="display:grid;gap:14px">
+  <div>
+    <h3>Assignment.Platform</h3>
+    <p class="sub" style="color:var(--mute);font-weight:600;margin:4px 0 10px">AI-powered code evaluation system · University of Houston-Clear Lake</p>
+    <ul class="pts">
+      <li>Architected an automated code-evaluation and feedback system using multi-agent LLM architectures and Python, to streamline grading and give students dynamic feedback.</li>
+      <li>Designed an Analyzer-Generator framework with RAG pipelines built on LangChain, LangGraph and Google Gemini APIs for accurate, context-aware code analysis.</li>
+      <li>Processed the large-scale Project_CodeNet dataset to benchmark and validate the evaluation models across many programming languages and submission edge cases.</li>
+      <li>Worked with lead research faculty to refine the architecture, turning LLM research ideas into a working academic tool.</li>
+    </ul>
+    <div class="env"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Google Gemini</span><span>Multi-agent LLMs</span><span>RAG</span><span>Prompt engineering</span><span>Project_CodeNet</span><span>Git</span></div>
+  </div>
+    </div>
+</div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl class="skills" id="sk"></dl>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education and certifications</h2>
+  <div class="cards">
+    <div class="card"><h3>Master of Science in Information Systems</h3><p style="margin-top:6px">University of Houston-Clear Lake, Houston, TX</p><span class="k">GPA 4.0 / 4.0</span><p style="margin-top:14px;color:var(--mute);font-size:15px">Coursework: Software Development, SDLC, Database Management Systems, Distributed Systems Analysis and Design, Project Management, AI, ML and Agentic Systems.</p></div>
+    <div class="card"><h3>AWS Certified AI Practitioner</h3><p style="margin-top:6px">Amazon Web Services</p></div>
+    <div class="card"><h3>Cyara IVR Application Testing &amp; CX Monitoring</h3><p style="margin-top:6px">Cyara</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>Open to Java full stack and GenAI engineering roles.</p>
+  <div class="addr">tarunundavalli@gmail.com</div>
+  <div class="cta"><a class="btn" href="mailto:tarunundavalli@gmail.com">Email me</a><button class="btn ghost" id="copy" type="button">Copy address</button><a class="btn ghost" href="https://github.com/tarun0306">github.com/tarun0306</a><span id="copied" aria-live="polite"></span></div>
+  <small>© 2026 Tarun Kumar</small>
+</div></footer>
+
+<script>
+{
+const jobs=[
+ {co:"MetLife",role:"Java Developer",when:"Apr 2025 – Present",pts:[
+  "Built Java 17/21 Spring Boot, Spring Data JPA and Hibernate microservices for policy inquiry, beneficiary management, premium billing and claims-status workflows used by agent and customer portals.",
+  "Developed an AI claims and policy document assistant with Python, LangChain, LangGraph and Google Gemini, letting service representatives ask about policy documents, coverage and claims guidelines in plain language.",
+  "Designed RAG pipelines (ingestion, chunking, vector embeddings, semantic retrieval) that ground answers in approved policy and underwriting content, improving accuracy and reducing hallucinations.",
+  "Built LangGraph multi-agent workflows for document classification, data extraction and summarisation, automating review of claims forms and supporting documents.",
+  "Exposed GenAI summarisation and policy Q&A to internal insurance applications through secure Spring Boot REST APIs.",
+  "Applied prompt engineering, structured output validation and guardrails for consistent, compliant, auditable responses that meet regulatory and privacy requirements.",
+  "Built Angular 15+ policy servicing dashboards with TypeScript, Angular Material and RxJS.",
+  "Tuned PostgreSQL queries, indexes and schemas for high-volume policy and claims lookups.",
+  "Tested with JUnit 5 and Mockito, and evaluated LLM output against curated datasets before release; shipped with Docker, Jenkins and Git across dev, QA and production."],
+  env:"Java 17/21,Spring Boot,Spring Data JPA,Hibernate,Python,LangChain,LangGraph,Gemini,RAG,Angular 15+,RxJS,PostgreSQL,Docker,Jenkins,JUnit 5"},
+ {co:"Cognizant Technology Solutions",role:"Software Engineer",when:"Oct 2021 – Jan 2025",pts:[
+  "Engineered Spring Boot microservices for a real-time financial transaction platform: account management, fund transfers, payment validation and settlement.",
+  "Designed REST and GraphQL services on Spring Data JPA, Hibernate and PostgreSQL, keeping banking data consistent and transactional.",
+  "Implemented event-driven communication with JMS and Apache ActiveMQ between payment, fraud detection and settlement services.",
+  "Built concurrent transaction processing with ExecutorService, CompletableFuture and concurrent collections, with concurrency controls and idempotency checks against race conditions and duplicate payments.",
+  "Used Strategy, Factory and Repository patterns to build modular, reusable payment processing components.",
+  "Built Angular transaction monitoring and account management screens integrated with Spring Boot APIs.",
+  "Designed schemas, complex SQL, stored procedures and indexes, and supported data migration for transaction history and reconciliation reports.",
+  "Profiled JVM heap, garbage collection and threads to find and remove processing bottlenecks.",
+  "Deployed on AWS EC2, Amazon RDS, CloudFront and IAM; automated builds and releases with Jenkins, Maven, Docker, Git and UrbanCode Deploy across dev, QA, UAT and production.",
+  "Tested with JUnit, Mockito and SoapUI; wrote Bash and Python scripts for configuration, reconciliation, log analysis and performance testing; supported production with root cause analysis to meet SLAs."],
+  env:"Java 8/11,Spring Boot,GraphQL,JMS,ActiveMQ,Multithreading,Angular,PostgreSQL,AWS,Docker,Jenkins,Maven,UrbanCode Deploy,SoapUI"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div><div class="when">${esc(j.when)}</div><div class="co">${esc(j.co)}</div></div><div><h3>${esc(j.role)} · ${esc(j.co)}</h3><ul class="pts" style="margin-top:12px">${j.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><div class="env">${j.env.split(",").map(e=>`<span>${esc(e)}</span>`).join("")}</div></div></article>`).join("");
+
+const t0=2021.5,t1=2027.25,pct=t=>((t-t0)/(t1-t0)*100).toFixed(2)+"%";
+const now=new Date(),tn=now.getFullYear()+now.getMonth()/12;
+const bars=[["c","Cognizant",2021+9/12,2025],["m","MetLife",2025+3/12,tn]];
+document.getElementById("tl").innerHTML=bars.map(b=>`<div class="bar ${b[0]}" style="left:${pct(b[2])};width:calc(${pct(b[3])} - ${pct(b[2])} - 3px)">${b[1]}</div>`).join("")+[2022,2023,2024,2025,2026,2027].map(y=>`<span class="yr" style="left:${pct(y)}">${y}</span>`).join("");
+
+const skills=[
+ ["Languages","Java 8/11/17/21, Python, SQL, PL/SQL, TypeScript, JavaScript (ES6+), Bash"],
+ ["Backend","Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Hibernate, REST, GraphQL, Microservices, Swagger/OpenAPI"],
+ ["Frontend","Angular 15+, Angular Material, React.js, RxJS, HTML5, CSS3, Bootstrap, JSON"],
+ ["Generative AI","LangChain, LangGraph, Google Gemini APIs, LLMs, RAG, Multi-agent systems, Vector embeddings, Prompt engineering, Dialogflow CX, Claude Code, Codex"],
+ ["Messaging","Apache Kafka, JMS, Apache ActiveMQ, Event-driven architecture"],
+ ["Cloud","AWS EC2, Amazon RDS, S3, CloudFront, IAM, CloudWatch"],
+ ["Databases","PostgreSQL, MySQL, Amazon RDS; design, migration, query optimisation, full-text search"],
+ ["DevOps","Docker, Jenkins, UrbanCode Deploy, Maven, Git, GitHub, Linux CLI"],
+ ["Testing","JUnit 5, Mockito, SoapUI, Postman, Cyara"],
+ ["Architecture","Strategy, Factory, Repository, Singleton, Builder, DAO, MVC; SOLID, distributed systems, SOA"],
+ ["Tools","IntelliJ IDEA, Eclipse, VS Code, JIRA, Confluence"],
+ ["Domains","Insurance (policy administration, claims), payments, banking, transaction settlement; Agile/Scrum, SDLC"]];
+document.getElementById("sk").innerHTML=skills.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("");
+
+const main=[["Angular / React UI","Frontend"],["Spring Boot APIs","REST · GraphQL"],["Kafka · ActiveMQ","Events"],["Payment services","Java 21"],["PostgreSQL · RDS","AWS"]];
+const ai=[["LangGraph agents","Classify · extract"],["Vector retrieval","RAG"],["Google Gemini","LLM"]];
+const box=document.getElementById("map");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw=()=>{
+ const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+ const st=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="${c}" stroke-width="6"/>`;
+ let mp,ap,ms=[],as=[];
+ if(W>=640){
+  const m=70,y1=H*.3,y2=H*.74,dx=(W-2*m)/(main.length-1);
+  ms=main.map((d,i)=>[m+i*dx,y1]);
+  const bx=ms[1][0],d=y2-y1,ax0=bx+d,adx=(W-m-ax0)/ai.length;
+  as=ai.map((_,i)=>[ax0+adx*.4+i*((W-m-ax0-adx*.4)/(ai.length-1)),y2]);
+  mp=`M${m-40} ${y1}H${W-m+40}`;
+  ap=`M${bx} ${y1}L${bx+d} ${y2}H${W-m+40}`;
+  s+=`<path d="${mp}" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${ap}" stroke="var(--line2)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  ms.forEach(([x,y],i)=>{s+=st(x,y,"var(--ink)")+`<text x="${x}" y="${y-30}" text-anchor="middle">${main[i][0]}</text><text class="cap" x="${x}" y="${y+38}" text-anchor="middle">${main[i][1]}</text>`});
+  as.forEach(([x,y],i)=>{s+=st(x,y,"var(--line2)")+`<text x="${x}" y="${y+40}" text-anchor="middle">${ai[i][0]}</text><text class="cap" x="${x}" y="${y-26}" text-anchor="middle">${ai[i][1]}</text>`});
+ }else{
+  const x1=26,x2=Math.max(W*.56,190),top=28,bot=H-28,dy=(bot-top)/(main.length-1);
+  ms=main.map((d,i)=>[x1,top+i*dy]);
+  const by=ms[1][1],d=x2-x1,ay0=by+d*.6;
+  as=ai.map((_,i)=>[x2,ay0+(i+.5)*((bot-ay0)/ai.length)]);
+  mp=`M${x1} ${top-16}V${bot+16}`;
+  ap=`M${x1} ${by}L${x2} ${by+d*.6}V${bot+16}`;
+  s+=`<path d="${mp}" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${ap}" stroke="var(--line2)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const short=t=>t.replace(" / React","").replace(" · RDS","");
+  ms.forEach(([x,y],i)=>{s+=st(x,y,"var(--ink)")+`<text x="${x+22}" y="${y-2}">${short(main[i][0])}</text><text class="cap" x="${x+22}" y="${y+16}">${main[i][1]}</text>`});
+  as.forEach(([x,y],i)=>{s+=st(x,y,"var(--line2)")+`<text x="${x+22}" y="${y-2}">${ai[i][0]}</text><text class="cap" x="${x+22}" y="${y+16}">${ai[i][1]}</text>`});
+ }
+ if(!still){
+  s+=`<circle r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="${ap}"/></circle>`;
+  s+=`<circle r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="${mp}"/></circle>`;
+ }
+ box.innerHTML=s+"</svg>";
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+const btn=document.getElementById("copy"),msg=document.getElementById("copied");
+btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("tarunundavalli@gmail.com");msg.textContent="Copied"}catch(e){msg.textContent="Select the address above to copy it"}});
+}
+</script>
+</body>
+</html>
